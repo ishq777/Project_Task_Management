@@ -1,0 +1,11 @@
+Django
+djangorestframework
+django-filter
+python-dotenv
+drf-yasg
+djangorestframework-simplejwt
+django-cors-headers
+django-import-export
+Pillow
+psycopg2-binary
+Djoser

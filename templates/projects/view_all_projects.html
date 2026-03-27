@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Projects</title>
+</head>
+<body>
+
+<h2>Projects</h2>
+
+{% if request.user.is_superuser %}
+    <p><b>Admin View (All Projects)</b></p>
+{% else %}
+    <p><b>Your Projects</b></p>
+{% endif %}
+
+<a href="{% url 'create_edit_project' %}">+ Create Project</a>
+
+<hr>
+
+{% for project in projects %}
+    <div>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.description }}</p>
+        <p>Start: {{ project.start_date }} | End: {{ project.end_date }}</p>
+
+        <a href="{% url 'view_tasks' %}?project_id={{ project.id }}&user_id={{ project.user_id.id }}">
+            View Tasks
+        </a>
+    </div>
+    <hr>
+{% empty %}
+    <p>No projects found.</p>
+{% endfor %}
+
+</body>
+</html>

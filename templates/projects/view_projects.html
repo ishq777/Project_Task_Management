@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Projects</title>
+</head>
+<body>
+
+<h2>Filtered Projects</h2>
+
+{% for project in projects %}
+    <div>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.description }}</p>
+    </div>
+{% empty %}
+    <p>No projects found.</p>
+{% endfor %}
+
+</body>
+</html>
